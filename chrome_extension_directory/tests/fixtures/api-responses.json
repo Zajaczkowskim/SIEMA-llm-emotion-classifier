@@ -1,0 +1,63 @@
+{
+  "validLocalResponse": {
+    "emotion_labels": [
+      {
+        "label": "joy",
+        "explanation": "The message expresses happiness about a positive event."
+      },
+      {
+        "label": "excitement",
+        "explanation": "The enthusiastic tone indicates excitement."
+      }
+    ]
+  },
+  
+  "validOpenAIResponse": {
+    "choices": [
+      {
+        "message": {
+          "content": "{\"emotion_labels\":[{\"label\":\"sadness\",\"explanation\":\"The message conveys grief over a loss.\"},{\"label\":\"disappointment\",\"explanation\":\"There's a sense of disappointment in the situation.\"}]}"
+        }
+      }
+    ]
+  },
+  
+  "emptyEmotionLabels": {
+    "emotion_labels": []
+  },
+  
+  "invalidResponse": {
+    "error": "Invalid format"
+  },
+  
+  "malformedJSON": {
+    "choices": [
+      {
+        "message": {
+          "content": "{invalid json}"
+        }
+      }
+    ]
+  },
+  
+  "openAIError401": {
+    "error": {
+      "message": "Invalid API key",
+      "type": "invalid_request_error"
+    }
+  },
+  
+  "openAIError429": {
+    "error": {
+      "message": "Rate limit exceeded",
+      "type": "rate_limit_error"
+    }
+  },
+  
+  "openAIError500": {
+    "error": {
+      "message": "Internal server error",
+      "type": "server_error"
+    }
+  }
+}

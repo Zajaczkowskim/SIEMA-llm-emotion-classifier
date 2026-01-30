@@ -1,0 +1,42 @@
+    {
+    "manifest_version": 3,
+    "name": "SIEMA - Messages Analizer",
+    "version": "1.0",
+    "description": "Chrome extension for emotion analysis in conversations",
+    "permissions": [
+        "activeTab",
+        "scripting",
+        "storage"
+    ],
+    "host_permissions": [
+        "https://www.messenger.com/*",
+        "https://messenger.com/*",
+        "http://127.0.0.1:8000/*",
+        "http://localhost:8000/*",
+        "https://api.openai.com/*"
+    ],
+    "background": {
+        "service_worker": "background.js"
+    },
+    "content_scripts": [
+        {
+        "matches": [
+            "*://*.messenger.com/*",
+            "*://messenger.com/*"
+        ],
+        "js": [
+            "modules/config.js",
+            "modules/utils.js",
+            "modules/messenger.js",
+            "modules/ui.js",
+            "content.js"
+        ],
+        "css": ["styles.css"],
+        "run_at": "document_idle"
+        }
+    ],
+    "action": {
+        "default_title": "SIEMA - Messages Analizer",
+        "default_popup": "popup.html"
+    }
+    }

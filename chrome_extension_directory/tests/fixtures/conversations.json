@@ -1,0 +1,40 @@
+{
+  "sampleConversations": [
+    {
+      "messages": [
+        { "sender": "Alice", "content": "I'm so happy today!" },
+        { "sender": "Bob", "content": "That's great! What happened?" },
+        { "sender": "Alice", "content": "I got promoted at work!" }
+      ],
+      "targetIndex": 0
+    },
+    {
+      "messages": [
+        { "sender": "John", "content": "I can't believe this happened..." },
+        { "sender": "Mary", "content": "What's wrong?" },
+        { "sender": "John", "content": "My dog passed away yesterday" }
+      ],
+      "targetIndex": 2
+    },
+    {
+      "messages": [
+        { "sender": "Me", "content": "Are you free tomorrow?" },
+        { "sender": "Friend", "content": "Yes! What do you have in mind?" },
+        { "sender": "Me", "content": "Let's go to the movies!" }
+      ],
+      "targetIndex": 1
+    }
+  ],
+  
+  "emptyConversation": {
+    "messages": [],
+    "targetIndex": -1
+  },
+  
+  "singleMessage": {
+    "messages": [
+      { "sender": "User", "content": "Hello" }
+    ],
+    "targetIndex": 0
+  }
+}

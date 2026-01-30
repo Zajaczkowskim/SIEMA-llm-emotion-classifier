@@ -1,0 +1,328 @@
+/* Tooltip Container */
+.emotion-tooltip {
+    position: absolute;
+    background: linear-gradient(135deg, #1e1e1e 0%, #2d2d2d 100%);
+    color: #ffffff;
+    padding: 16px 20px;
+    border-radius: 12px;
+    font-size: 14px;
+    z-index: 9999;
+    white-space: nowrap;
+    backdrop-filter: blur(10px);
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+    text-align: center;
+}
+
+/* Explain Button - Minimalist Messenger Style */
+.explain-btn {
+    background: #0084ff;
+    color: white;
+    border: none;
+    padding: 6px 12px;
+    margin-left: 0;
+    cursor: pointer;
+    border-radius: 18px;
+    font-weight: 500;
+    font-size: 13px;
+    transition: all 0.1s ease;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    position: relative;
+    overflow: hidden;
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+}
+
+.explain-btn:hover {
+    background: #0073e6;
+    transform: scale(1.02);
+}
+
+.explain-btn:active {
+    transform: scale(0.98);
+}
+
+.explain-btn:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+/* Loading Spinner */
+.explain-btn .spinner {
+    width: 12px;
+    height: 12px;
+    border: 2px solid rgba(255, 255, 255, 0.3);
+    border-top-color: white;
+    border-radius: 50%;
+    animation: spin 0.6s linear infinite;
+    display: inline-block;
+}
+
+@keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+/* Loading State */
+.explain-btn.loading {
+    pointer-events: none;
+    padding-left: 10px;
+}
+
+/* Success State */
+.explain-btn.success {
+    background: #00c851;
+}
+
+.explain-btn.success:hover {
+    background: #00b347;
+}
+
+/* Re-analyze Button */
+.explain-btn.reanalyze-btn {
+    background: #ff9800;
+    margin-left: 8px;
+}
+
+.explain-btn.reanalyze-btn:hover {
+    background: #fb8c00;
+}
+
+.explain-btn.reanalyze-btn.loading {
+    background: #ff9800;
+    opacity: 0.7;
+}
+
+/* Explanation Box */
+.explanation-box {
+    margin-top: 12px;
+    padding: 16px;
+    background: linear-gradient(135deg, #1a1a1a 0%, #252525 100%);
+    color: #e0e0e0;
+    border-radius: 10px;
+    font-size: 13px;
+    max-width: 350px;
+    white-space: normal;
+    line-height: 1.6;
+    box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.2);
+}
+
+/* Explanation Box Header */
+.explanation-header {
+    margin-bottom: 12px;
+    font-weight: 600;
+    font-size: 14px;
+    color: #ffffff;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+/* .explanation-header::before {
+    content: '🧠';
+    font-size: 16px;
+} */
+
+/* Emotion Card */
+.emotion-card {
+    margin-bottom: 10px;
+    padding: 12px;
+    background: linear-gradient(135deg, #2a2a2a 0%, #333333 100%);
+    border-radius: 8px;
+    border-left: 3px solid #667eea;
+    transition: all 0.3s ease;
+}
+
+.emotion-card:hover {
+    transform: translateX(4px);
+    border-left-color: #764ba2;
+}
+
+.emotion-card:last-child {
+    margin-bottom: 0;
+}
+
+/* Emotion Label */
+.emotion-label {
+    color: #667eea;
+    font-weight: 700;
+    margin-bottom: 6px;
+    text-transform: uppercase;
+    font-size: 11px;
+    letter-spacing: 1px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.emotion-label::before {
+    content: '●';
+    font-size: 8px;
+}
+
+/* Emotion Explanation */
+.emotion-explanation {
+    color: #b0b0b0;
+    font-size: 12px;
+    line-height: 1.5;
+}
+
+/* Error Message */
+.error-message {
+    color: #ff6b6b;
+    background: rgba(255, 107, 107, 0.1);
+    padding: 12px;
+    border-radius: 8px;
+    border-left: 3px solid #ff6b6b;
+}
+
+.error-message strong {
+    display: block;
+    margin-bottom: 4px;
+}
+
+/* Empty State */
+.empty-state {
+    color: #ffa726;
+    background: rgba(255, 167, 38, 0.1);
+    padding: 12px;
+    border-radius: 8px;
+    border-left: 3px solid #ffa726;
+    text-align: center;
+}
+
+/* Sentiment Label in tooltip */
+.sentiment-label {
+    font-size: 13px;
+    color: #a0a0a0;
+}
+
+/* Explained Bubble Indicator */
+[data-explained="true"] {
+    position: relative;
+}
+
+[data-explained="true"]::after {
+    content: '✓';
+    position: absolute;
+    top: -8px;
+    right: -8px;
+    background: linear-gradient(135deg, #56ab2f 0%, #a8e063 100%);
+    color: white;
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 12px;
+    font-weight: bold;
+    box-shadow: 0 2px 8px rgba(86, 171, 47, 0.4);
+    z-index: 10;
+}
+
+/* Pulse animation for new tooltips */
+@keyframes tooltipFadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(-10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.emotion-tooltip {
+    animation: tooltipFadeIn 0.3s ease-out;
+}
+
+/* ============================================
+   LIGHT MODE THEME
+   ============================================ */
+
+/* Light Mode Tooltip */
+.emotion-tooltip.light-mode {
+    background: linear-gradient(135deg, #ffffff 0%, #f5f5f5 100%);
+    color: #1e1e1e;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.15),
+                0 0 0 1px rgba(0, 0, 0, 0.1);
+}
+
+/* Light Mode Button */
+.emotion-tooltip.light-mode .explain-btn {
+    background: #0084ff;
+    color: white;
+}
+
+.emotion-tooltip.light-mode .explain-btn:hover {
+    background: #0073e6;
+}
+
+.emotion-tooltip.light-mode .explain-btn.success {
+    background: #00c851;
+}
+
+.emotion-tooltip.light-mode .explain-btn.success:hover {
+    background: #00b347;
+}
+
+.emotion-tooltip.light-mode .explain-btn.reanalyze-btn {
+    background: #ff9800;
+}
+
+.emotion-tooltip.light-mode .explain-btn.reanalyze-btn:hover {
+    background: #fb8c00;
+}
+
+/* Light Mode Explanation Box */
+.emotion-tooltip.light-mode .explanation-box {
+    background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+    color: #2d2d2d;
+    box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.05);
+}
+
+/* Light Mode Explanation Header */
+.emotion-tooltip.light-mode .explanation-header {
+    color: #1e1e1e;
+}
+
+/* Light Mode Emotion Card */
+.emotion-tooltip.light-mode .emotion-card {
+    background: linear-gradient(135deg, #ffffff 0%, #f8f9fa 100%);
+    border-left: 3px solid #667eea;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+}
+
+.emotion-tooltip.light-mode .emotion-card:hover {
+    border-left-color: #764ba2;
+}
+
+/* Light Mode Emotion Label */
+.emotion-tooltip.light-mode .emotion-label {
+    color: #667eea;
+}
+
+/* Light Mode Emotion Explanation */
+.emotion-tooltip.light-mode .emotion-explanation {
+    color: #495057;
+}
+
+/* Light Mode Error Message */
+.emotion-tooltip.light-mode .error-message {
+    color: #dc3545;
+    background: rgba(220, 53, 69, 0.1);
+    border-left-color: #dc3545;
+}
+
+/* Light Mode Empty State */
+.emotion-tooltip.light-mode .empty-state {
+    color: #fd7e14;
+    background: rgba(253, 126, 20, 0.1);
+    border-left-color: #fd7e14;
+}
+
+/* Light Mode Sentiment Label */
+.emotion-tooltip.light-mode .sentiment-label {
+    color: #6c757d;
+}

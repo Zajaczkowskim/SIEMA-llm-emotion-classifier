@@ -1,0 +1,48 @@
+services:
+  redis_db:
+    image: redis:alpine
+    container_name: discord_redis
+    restart: unless-stopped
+    command: redis-server --save "" --appendonly no
+    ports: 
+      - "6379:6379"
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 5
+
+  bot:
+    build: 
+      context: .
+      target: production
+    container_name: discord_SIEMAbot
+    depends_on: 
+      redis_db:
+        condition: service_healthy
+    env_file:
+      - .env
+    volumes:
+      - ${LOCAL_DATA_PATH}:${GATHER_DATA_PATH}
+    restart: unless-stopped
+    command: ["python", "app/bot.py"]
+
+  tests:
+    build: 
+      context: .
+      target: test
+    container_name: discord_SIEMAbot_tests
+    profiles: ["test"]  
+    depends_on: 
+      redis_db:
+        condition: service_healthy
+    env_file:
+      - .env
+    environment:
+      - REDIS_HOST=redis_db 
+      - REDIS_PORT=6379
+      - REDIS_DB=1  
+      - GATHER_DATA=False
+      - MODEL_API_URL=http://fake-api
+      - MODEL_GENERATE_ENDPOINT=/generate
+    command: ["pytest", "--cov=app", "-v"]

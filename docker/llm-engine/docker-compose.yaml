@@ -1,0 +1,14 @@
+services:
+  llm-backend:
+    build:
+      context: .
+      args:
+        USE_CUDA: "false"
+    container_name: SIEMA-llm-backend
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./hf_cache:/app/hf_cache
+    env_file:
+      - .env
+    restart: unless-stopped

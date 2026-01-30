@@ -1,0 +1,5 @@
+.DS_Store
+*/.DS_Store
+discord
+gathered_data/
+hf_cache/
